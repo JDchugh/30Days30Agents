@@ -1,0 +1,13 @@
+#eng-random (exported thread, yesterday)
+10:02 @sam: hey did anyone look at the prod latency spike from last night?? p99 hit 4.2s around 2am UTC
+10:04 @maya: yeah saw the pager alert, looked like a runaway cron job hitting the analytics replica. i killed it manually at 2:19
+10:05 @sam: nice thx. btw who owns that cron?
+10:06 @lee: guilty lol. it's the nightly cohort export. forgot to add a batch limit after last week's migration
+10:07 @maya: ok let's NOT do that again 😅 lee can you add a batch cap + timeout today? pretty urgent before tonight's run
+10:08 @lee: on it, PR up before 5pm
+10:10 @sam: also we should probably set up an alert if replica CPU stays >80% for 5 mins. not blocking tonight but definitely good to have this week
+10:11 @maya: agreed, i'll grab the terraform alert rule tomorrow
+10:12 @sam: coffee run?
+10:13 @lee: 💯
+10:15 @maya: oh wait - should we move the cohort export to its own read replica? worth discussing in Friday's arch sync
+

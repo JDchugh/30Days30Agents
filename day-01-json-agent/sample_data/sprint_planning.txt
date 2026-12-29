@@ -1,0 +1,13 @@
+Q3 Checkout Redesign Sync — Oct 14, 2026
+Attendees: Priya (PM), Marcus (Backend), Elena (Frontend), Dev (QA)
+
+Quick recap from today's call:
+- Everyone agreed we're keeping Stripe Elements for v1 instead of building a custom card form. Saves ~2 weeks.
+- Moving the release target from Oct 28 to Nov 4 because of the Apple Pay sandbox delay.
+- Marcus will bump the payment webhook timeout from 5s to 15s and add retry logging by Friday (Oct 16). High priority since staging failed twice yesterday.
+- Elena is updating the mobile address autocomplete layout — should be ready for review next Tuesday, Oct 20 (medium priority).
+- Dev needs to write regression tests for promo code edge cases before Nov 1. Definitely high priority.
+- Still not sure whether we need to support partial gift card refunds in v1 or push that to Q4. Priya to double-check with finance.
+- Oh, also: should guest checkout require phone number verification? Didn't have time to decide.
+- Low priority cleanup: someone should eventually archive the old checkout-v1 feature flag docs (no owner picked yet).
+
